@@ -1,0 +1,32 @@
+# Indian Heritage E-commerce Project Tasks
+
+- `[x]` 1. Project Initialization & Setup
+  - `[x]` Bootstrap Next.js project with App Router, TypeScript, and Tailwind CSS.
+  - `[/]` Configure Tailwind colors in `tailwind.config.ts` (or `globals.css` for TW v4).
+  - `[ ]` Set up project structure (`components`, `app/api`, etc.).
+- `[ ]` 2. Core Components
+  - `[ ]` Global Navigation Bar (Header)
+  - `[ ]` Footer
+  - `[ ]` Product Card Component
+  - `[ ]` Sticky Bottom Action Bar
+  - `[ ]` Urgency Banners / Countdown Timers
+- `[ ]` 3. Homepage (Discovery Layer)
+  - `[ ]` Hero Section (Festive carousel)
+  - `[ ]` Category Hub (Circular avatar cards)
+  - `[ ]` "Deal of the Day" with Scarcity Clock
+- `[ ]` 4. Product Listing Page (Filtration Layer)
+  - `[ ]` Anti-Fatigue Grid (Responsive)
+  - `[ ]` Trust Anchors / Badges on products
+- `[ ]` 5. Product Detail Page (Decision Layer)
+  - `[ ]` High-res Image Gallery
+  - `[ ]` Contextual Size Guide
+  - `[ ]` Sticky Conversion Block (Bottom)
+- `[ ]` 6. Checkout Page (Commitment Layer)
+  - `[ ]` Frictionless Tunnel Layout
+  - `[ ]` Default Trust Payments Integration
+- `[ ]` 7. Minimal API Routes
+  - `[ ]` Mock product data endpoint
+  - `[ ]` Mock categories endpoint
+- `[ ]` 8. Final Polish & Verification
+  - `[ ]` Verify responsive design
+  - `[ ]` Verify color palette and psychological triggers
