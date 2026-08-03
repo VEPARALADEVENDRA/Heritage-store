@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { Mail, ArrowRight, Search, User, Star, ShoppingBag, Send } from 'lucide-react';
@@ -129,6 +129,82 @@ const CornerMandala = ({ className }: { className?: string }) => (
 );
 
 export default function HeritageLandingPage(): React.JSX.Element {
+  const [activeCategory, setActiveCategory] = useState<'all' | 'men' | 'women' | 'teens'>('all');
+  const [currentArchImage, setCurrentArchImage] = useState(0);
+
+  const archImages = [
+    'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=600', // Impressive Bridal Lehenga
+    'https://images.unsplash.com/photo-1550614000-4b95d4ed7676?auto=format&fit=crop&q=80&w=600', // Premium Men's Ethnic Wear
+    'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=600', // Teens / Youth Traditional
+    'https://images.unsplash.com/photo-1549465220-1a8b9238cd48?auto=format&fit=crop&q=80&w=600', // Luxury Gift Collections
+    'https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?auto=format&fit=crop&q=80&w=600', // Rich Fabric Details & Decor
+    'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=600', // Stunning Silk Saree
+  ];
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentArchImage((prev) => (prev + 1) % archImages.length);
+    }, 4000); // 4 second interval
+    return () => clearInterval(timer);
+  }, []);
+
+  const categoryData = {
+    all: {
+      topItems: [
+        { img: 'https://images.unsplash.com/photo-1596568259929-c8c366ff5d5e?auto=format&fit=crop&q=80&w=200', name: "Men's Heritage Sherwani" },
+        { img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=200', name: "Women's Kanjivaram Saree" },
+        { img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=200', name: "Teen's Daily Kurtas" }
+      ],
+      heading: 'Exquisite Heritage',
+      bottomItems: [
+        { img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=200', name: "Man's Watch" },
+        { img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=200', name: "Women's Necklace" },
+        { img: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=200', name: "Teen's Leather Bag" }
+      ]
+    },
+    men: {
+      topItems: [
+        { img: 'https://images.unsplash.com/photo-1596568259929-c8c366ff5d5e?auto=format&fit=crop&q=80&w=200', name: "Men's Heritage Sherwani" },
+        { img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=200', name: "Classic Silk Kurta" },
+        { img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=200', name: "Embroidered Bandhgala" }
+      ],
+      heading: 'Men\'s Exclusives',
+      bottomItems: [
+        { img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=200', name: "Man's Watch" },
+        { img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=200', name: "Leather Brogues" },
+        { img: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=200', name: "Premium Cufflinks" }
+      ]
+    },
+    women: {
+      topItems: [
+        { img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=200', name: "Women's Kanjivaram Saree" },
+        { img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=200', name: "Banarasi Silk Saree" },
+        { img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=200', name: "Bridal Lehenga" }
+      ],
+      heading: 'Women\'s Exclusives',
+      bottomItems: [
+        { img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=200', name: "Women's Necklace" },
+        { img: 'https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=200', name: "Gold Bangles" },
+        { img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=200', name: "Diamond Earrings" }
+      ]
+    },
+    teens: {
+      topItems: [
+        { img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=200', name: "Teen's Daily Kurtas" },
+        { img: 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=200', name: "Festive Wear" },
+        { img: 'https://images.unsplash.com/photo-1596568259929-c8c366ff5d5e?auto=format&fit=crop&q=80&w=200', name: "Casual Ethnic" }
+      ],
+      heading: 'Teen\'s Exclusives',
+      bottomItems: [
+        { img: 'https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&q=80&w=200', name: "Teen's Leather Bag" },
+        { img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&q=80&w=200', name: "Stylish Watch" },
+        { img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=200', name: "Footwear" }
+      ]
+    }
+  };
+
+  const currentData = categoryData[activeCategory];
+
   return (
     <div className="min-h-screen bg-[#FDFBF7] text-[#2A2A2A] font-sans selection:bg-[#D4AF37] selection:text-white antialiased relative pt-6">
 
@@ -153,26 +229,23 @@ export default function HeritageLandingPage(): React.JSX.Element {
         {/* Left Column: Hero Copy Typography */}
         <div className="lg:col-span-5 space-y-6 z-10 text-center lg:text-left">
           <div className="space-y-4">
-            <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-[#2A2A2A] leading-[1.1] font-bold">
-              Heritage Sarees
+            <h1 className="font-serif text-[42px] sm:text-[54px] tracking-tight text-[#1a1a1a] leading-[1.2] font-semibold max-w-[500px]">
+              Heritage For All: Curated Collections for Everyone.
             </h1>
-            <p className="text-xl sm:text-2xl text-gray-600 font-light tracking-wide max-w-md mx-auto lg:mx-0">
-              Discover Tradition Woven in Gold & Silk.
-            </p>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-4">
             <Link
               href="/products"
-              className="w-full sm:w-auto bg-[#800020] text-white px-8 py-3.5 rounded-full font-semibold tracking-wider text-xs uppercase shadow-xl hover:bg-[#600018] transition-all text-center"
+              className="w-full sm:w-auto bg-[#7a0d24] text-white px-7 py-3 rounded-full font-semibold tracking-wider text-xs uppercase shadow-md hover:bg-[#800020] transition-all text-center"
             >
-              Explore Collection
+              EXPLORE ALL
             </Link>
             <Link
-              href="/category/heritage-sarees"
-              className="w-full sm:w-auto bg-[#005F60] text-white px-8 py-3.5 rounded-full font-semibold tracking-wider text-xs uppercase shadow-xl hover:bg-[#004647] transition-all text-center"
+              href="/category/new"
+              className="w-full sm:w-auto bg-[#004f4f] text-white px-7 py-3 rounded-full font-semibold tracking-wider text-xs uppercase shadow-md hover:bg-[#005F60] transition-all text-center"
             >
-              Shop Now
+              NEW ARRIVALS
             </Link>
           </div>
         </div>
@@ -195,24 +268,31 @@ export default function HeritageLandingPage(): React.JSX.Element {
 
             {/* The clipped image */}
             <div
-              className="w-full h-full overflow-hidden bg-gray-50 relative group"
+              className="w-full h-full overflow-hidden bg-[#cd0028] relative group"
               style={{ clipPath: 'url(#arch-clip)' }}
             >
-              <div className="absolute inset-0 bg-gradient-to-t from-[#800020]/15 via-transparent to-transparent z-10"></div>
-              <Image
-                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=600"
-                alt="Heritage Luxury Weaves"
-                fill
-                sizes="300px"
-                priority
-                className="object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700"
-              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#800020]/20 via-transparent to-transparent z-20 pointer-events-none"></div>
+              {archImages.map((src, idx) => (
+                <div 
+                  key={idx} 
+                  className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${currentArchImage === idx ? 'opacity-100 z-10' : 'opacity-0 z-0'}`}
+                >
+                  <Image
+                    src={src}
+                    alt={`Heritage Display ${idx + 1}`}
+                    fill
+                    sizes="300px"
+                    priority={idx === 0}
+                    className="object-cover object-bottom scale-105 group-hover:scale-110 transition-transform duration-700"
+                  />
+                </div>
+              ))}
             </div>
           </div>
         </div>
 
         {/* Right Column: Boutique Preview Card Showcase (ShowcaseCard) */}
-        <div className="lg:col-span-3 flex justify-center z-10 mt-8 lg:mt-16">
+        <div className="lg:col-span-3 flex justify-center z-10 mt-8 lg:mt-8">
           <div className="w-full max-w-[440px] bg-[#FDF9F2] border border-[#D4AF37]/20 rounded-2xl shadow-xl overflow-hidden font-sans text-[#2A2A2A] relative">
             {/* Background Corner Mandalas for Variety */}
             <CornerMandala className="absolute w-36 h-36 pointer-events-none left-0 bottom-0 select-none z-0 opacity-20" />
@@ -267,104 +347,51 @@ export default function HeritageLandingPage(): React.JSX.Element {
             </div>
             */}
 
-            {/* Top Image Banner Accent */}
-            <div className="w-full pointer-events-none z-20 absolute top-0 inset-x-0 overflow-hidden rounded-t-2xl flex justify-center">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src="/42133-removebg.png"
-                alt="Heritage Accent"
-                className="w-full h-auto object-contain object-top drop-shadow-sm opacity-90"
-              />
+            {/* Top Nav in Card */}
+            <div className="w-full bg-[#7a0d24] text-white py-3 px-6 flex justify-between items-center z-30 relative rounded-t-2xl font-sans text-[10px] uppercase tracking-widest font-semibold">
+              <span onClick={() => setActiveCategory(activeCategory === 'men' ? 'all' : 'men')} className={`cursor-pointer transition-colors hover:text-[#D4AF37] ${activeCategory === 'men' ? 'text-[#D4AF37]' : ''}`}>MEN</span>
+              <span onClick={() => setActiveCategory(activeCategory === 'women' ? 'all' : 'women')} className={`cursor-pointer transition-colors hover:text-[#D4AF37] ${activeCategory === 'women' ? 'text-[#D4AF37]' : ''}`}>WOMEN</span>
+              <span onClick={() => setActiveCategory(activeCategory === 'teens' ? 'all' : 'teens')} className={`cursor-pointer transition-colors hover:text-[#D4AF37] ${activeCategory === 'teens' ? 'text-[#D4AF37]' : ''}`}>TEENS</span>
             </div>
 
             {/* SECTION 1: TOP GALLERY ROW */}
-            <div className="px-4 sm:px-5 pb-3 pt-[72px] space-y-3 relative z-10">
+            <div className="px-4 sm:px-5 pb-3 pt-6 space-y-3 relative z-10 bg-[#FDF9F2] transition-all duration-300">
               <div className="grid grid-cols-3 gap-3">
-                {/* Festive Kurtas */}
-                <div className="text-center group cursor-pointer">
-                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=400"
-                      alt="Festive Kurtas"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    />
+                {currentData.topItems.map((item, idx) => (
+                  <div key={idx} className="text-center group cursor-pointer flex flex-col items-center">
+                    <div className="w-16 h-16 rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={item.img}
+                        alt={item.name}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <p className="text-[10px] font-medium text-gray-800 mt-2 tracking-tight leading-tight w-16">{item.name}</p>
                   </div>
-                  <p className="text-[11px] font-medium text-gray-800 mt-1 tracking-tight">Festive Kurtas</p>
-                </div>
-
-                {/* Gift Kurtas */}
-                <div className="text-center group cursor-pointer">
-                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=400"
-                      alt="Gift Kurtas"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <p className="text-[11px] font-medium text-gray-800 mt-1 tracking-tight">Gift Kurtas</p>
-                </div>
-
-                {/* Artisanal Crafts */}
-                <div className="text-center group cursor-pointer">
-                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=400"
-                      alt="Artisanal Crafts"
-                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </div>
-                  <p className="text-[11px] font-medium text-gray-800 mt-1 tracking-tight">Artisanal Crafts</p>
-                </div>
+                ))}
               </div>
 
               {/* SECTION 2: EXQUISITE JEWELRY MIDDLE ROW */}
               <div className="space-y-2 pt-1">
-                <h3 className="text-center font-serif text-[14px] font-medium tracking-wide text-gray-800">
-                  Exquisite Jewelry
+                <h3 className="text-center font-serif text-[16px] font-medium tracking-wide text-[#00334e]">
+                  {currentData.heading}
                 </h3>
 
                 <div className="grid grid-cols-3 gap-3">
-                  {/* Jewelry Item 1 */}
-                  <div className="text-center group cursor-pointer">
-                    <div className="aspect-square rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=400"
-                        alt="Exquisite Jewelry"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <p className="text-[11px] font-medium text-gray-700 mt-1.5 truncate">Exquisite Jewelry</p>
-                  </div>
-
-                  {/* Jewelry Item 2 */}
-                  <div className="text-center group cursor-pointer">
-                    <div className="aspect-square rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=400"
-                        alt="Exquisite Jewelry"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <p className="text-[11px] font-medium text-gray-700 mt-1.5 truncate">Exquisite Jewelry</p>
-                  </div>
-
-                  {/* Jewelry Item 3 */}
-                  <div className="text-center group cursor-pointer">
-                    <div className="aspect-square rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=400"
-                        alt="Artisanal Crafts"
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
-                    </div>
-                    <p className="text-[11px] font-medium text-gray-700 mt-1.5 truncate">Artisanal Crafts</p>
-                  </div>
+                  {currentData.bottomItems.map((item, idx) => (
+                    <Link href="/collection" key={idx} className="text-center group cursor-pointer flex flex-col items-center">
+                      <div className="w-16 h-16 rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={item.img}
+                          alt={item.name}
+                          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                        />
+                      </div>
+                      <p className="text-[10px] font-medium text-gray-800 mt-2 tracking-tight leading-tight w-16">{item.name}</p>
+                    </Link>
+                  ))}
                 </div>
               </div>
             </div>
@@ -426,15 +453,13 @@ export default function HeritageLandingPage(): React.JSX.Element {
                 {/* Newsletter Input */}
                 <div className="col-span-4 flex flex-col space-y-2">
                   <p className="text-[10px] font-bold text-gray-800 tracking-wider">Newsletter Sign up</p>
-                  <div className="flex items-center bg-white border border-gray-200 rounded-full shadow-sm h-7 pl-3 pr-0.5">
+                  <p className="text-[9px] text-gray-600 leading-tight">Sign up for family news.</p>
+                  <div className="flex items-center bg-transparent border-b border-gray-400 h-6 pl-0 pr-0">
                     <input
                       type="email"
                       placeholder="Typer your email"
                       className="w-full text-[10px] h-full focus:outline-none text-gray-700 bg-transparent"
                     />
-                    <button className="bg-[#005F60] text-white px-2.5 h-[90%] rounded-full flex items-center justify-center hover:bg-[#004748] transition-colors" aria-label="Subscribe">
-                      <Send className="w-2.5 h-2.5 transform -rotate-12" />
-                    </button>
                   </div>
 
                   {/* Social Icons exactly matching alignment */}
@@ -481,47 +506,71 @@ export default function HeritageLandingPage(): React.JSX.Element {
 
       </main>
 
-      {/* 4. LOWER HIGHLIGHTS GRID */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-200 relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {/* 4. LOWER HIGHLIGHTS GRID - 4 CARDS */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 lg:pt-12 pb-16 relative z-20">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           {[
             {
-              title: 'Festive Kurtas',
-              img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=500',
-              link: '/category/festive-kurtas'
+              title: 'Men',
+              subtitle: "MEN'S COLLECTION",
+              img: 'https://images.unsplash.com/photo-1596568259929-c8c366ff5d5e?auto=format&fit=crop&q=80&w=400',
+              link: '/category/men'
             },
             {
-              title: 'Exquisite Jewelry',
-              img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=500',
-              link: '/category/bridal-jewelry'
+              title: 'Women',
+              subtitle: "WOMEN'S COLLECTION",
+              img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=400',
+              link: '/category/women'
             },
             {
-              title: 'Artisanal Crafts',
-              img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=500',
-              link: '/category/handloom-crafts'
+              title: 'Teens & YOUTH',
+              subtitle: "CONTEMPORARY-COLLECTION",
+              img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=400',
+              link: '/category/youth'
+            },
+            {
+              title: 'Home & CraFTs',
+              subtitle: "HOME & CRAFTS",
+              img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=400',
+              link: '/category/home-crafts'
             }
           ].map((card, idx: number) => (
-            <Link
-              href={card.link}
-              key={idx}
-              className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-lg group cursor-pointer block p-5 transition-transform duration-500 hover:-translate-y-1"
-            >
-              <h3 className="font-serif text-2xl tracking-wide font-semibold text-[#2A2A2A] mb-4">
-                {card.title}
-              </h3>
-              <div className="h-64 bg-gray-150 rounded-xl overflow-hidden relative">
+            <div key={idx} className="group cursor-pointer">
+              <Link
+                href={card.link}
+                className="block bg-gray-900 rounded-[1.5rem] overflow-hidden shadow-lg relative h-[380px] w-full"
+              >
                 <Image
                   src={card.img}
                   alt={card.title}
                   fill
-                  sizes="400px"
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                  sizes="300px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700 opacity-90"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+                <div className="absolute bottom-0 left-0 right-0 p-5 text-center flex flex-col items-center justify-end h-full text-white">
+                  <h3 className="font-serif text-3xl mb-1 text-[#f5f5f5]">
+                    {card.title}
+                  </h3>
+                  <p className="text-[10px] tracking-widest font-semibold uppercase mb-3">
+                    {card.subtitle}
+                  </p>
+                  <span className="text-[10px] uppercase font-bold tracking-widest border-b border-white pb-0.5 hover:text-[#D4AF37] hover:border-[#D4AF37] transition-colors">
+                    SHOP NOW &gt;
+                  </span>
+                </div>
+              </Link>
+              {/* Reflection Effect */}
+              <div className="h-16 w-full mt-1 overflow-hidden opacity-30 origin-top transform scale-y-[-1] rounded-[1.5rem] blur-[1px]">
+                 <Image
+                  src={card.img}
+                  alt={card.title + " reflection"}
+                  width={400}
+                  height={380}
+                  className="object-cover w-full h-[380px]"
                 />
               </div>
-              <span className="text-xs text-[#800020] mt-3 inline-flex items-center gap-1 font-semibold tracking-wider uppercase">
-                Discover Now <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
-              </span>
-            </Link>
+            </div>
           ))}
         </div>
       </section>
