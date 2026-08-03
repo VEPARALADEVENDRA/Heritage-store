@@ -1,230 +1,530 @@
-import Image from "next/image";
-import Link from "next/link";
+'use client';
 
-export default function Home() {
+import React from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import { Mail, ArrowRight, Search, User, Star, ShoppingBag, Send } from 'lucide-react';
+
+// Custom inline SVG icons for social networks (guarantees cross-version compatibility)
+const FacebookIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+  </svg>
+);
+
+const InstagramIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+  </svg>
+);
+
+const YoutubeIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z" />
+    <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02" />
+  </svg>
+);
+
+// Highly detailed mathematical line-art Mandala SVG component for watermarks
+const MandalaWatermark = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 200 200"
+    fill="none"
+    stroke="#D4AF37"
+    strokeWidth="0.6"
+    strokeOpacity="0.12"
+    className={className}
+  >
+    <circle cx="100" cy="100" r="90" />
+    <circle cx="100" cy="100" r="75" strokeDasharray="3 3" />
+    <circle cx="100" cy="100" r="60" />
+    <circle cx="100" cy="100" r="45" strokeDasharray="2 2" />
+    <circle cx="100" cy="100" r="30" />
+    <circle cx="100" cy="100" r="15" />
+    {/* Radiating lines */}
+    {Array.from({ length: 32 }).map((_, i) => {
+      const angle = (i * 360) / 32;
+      return (
+        <line
+          key={i}
+          x1="100"
+          y1="100"
+          x2={100 + 90 * Math.cos((angle * Math.PI) / 180)}
+          y2={100 + 90 * Math.sin((angle * Math.PI) / 180)}
+        />
+      );
+    })}
+    {/* Nested decorative scallops */}
+    {Array.from({ length: 48 }).map((_, i) => {
+      const angle = (i * 360) / 48;
+      const x = 100 + 90 * Math.cos((angle * Math.PI) / 180);
+      const y = 100 + 90 * Math.sin((angle * Math.PI) / 180);
+      return (
+        <circle
+          key={i}
+          cx={x}
+          cy={y}
+          r="3"
+          className="fill-none stroke-[#D4AF37] stroke-[0.3] opacity-60"
+        />
+      );
+    })}
+  </svg>
+);
+
+// Sector mandala watermark centered at the bottom-left corner of the content area in burgundy
+const CornerMandala = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 100 100"
+    fill="none"
+    stroke="#800020"
+    strokeWidth="0.8"
+    strokeOpacity="0.25"
+    className={className}
+  >
+    {/* Sector circles centered at 0, 100 */}
+    <circle cx="0" cy="100" r="10" />
+    <circle cx="0" cy="100" r="20" strokeDasharray="1.5 1.5" />
+    <circle cx="0" cy="100" r="30" />
+    <circle cx="0" cy="100" r="40" />
+    <circle cx="0" cy="100" r="50" strokeDasharray="2 1" />
+    <circle cx="0" cy="100" r="60" />
+    <circle cx="0" cy="100" r="70" />
+    <circle cx="0" cy="100" r="80" strokeDasharray="1 2" />
+    <circle cx="0" cy="100" r="90" />
+    {/* Ornate loop shapes and lines radiating from 0, 100 */}
+    {Array.from({ length: 18 }).map((_, i) => {
+      const angle = (i * 90) / 18;
+      const rad = (angle * Math.PI) / 180;
+      const x1 = 65 * Math.cos(rad);
+      const y1 = 100 - 65 * Math.sin(rad);
+      const x2 = 85 * Math.cos(rad);
+      const y2 = 100 - 85 * Math.sin(rad);
+      const cx_dot = 88 * Math.cos(rad);
+      const cy_dot = 100 - 88 * Math.sin(rad);
+      return (
+        <g key={i}>
+          <line x1={x1} y1={y1} x2={x2} y2={y2} />
+          <circle cx={cx_dot} cy={cy_dot} r="1.2" className="fill-[#800020] opacity-35" />
+        </g>
+      );
+    })}
+    {/* Fan petals */}
+    {Array.from({ length: 9 }).map((_, i) => {
+      const angle = (i * 90) / 9 + 5;
+      const rad = (angle * Math.PI) / 180;
+      const x = 55 * Math.cos(rad);
+      const y = 100 - 55 * Math.sin(rad);
+      return (
+        <path
+          key={i}
+          d={`M 0,100 Q ${x * 0.75},${100 - y * 0.75} ${x},${y}`}
+          className="stroke-[#800020] stroke-[0.4]"
+        />
+      );
+    })}
+  </svg>
+);
+
+export default function HeritageLandingPage(): React.JSX.Element {
   return (
-    <div className="flex flex-col w-full pt-[44px] bg-white">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2A2A2A] font-sans selection:bg-[#D4AF37] selection:text-white antialiased relative pt-6">
 
+      {/* ClipPath Definition for pointed Mughal arch */}
+      <svg width="0" height="0" className="absolute">
+        <defs>
+          <clipPath id="arch-clip" clipPathUnits="objectBoundingBox">
+            <path d="M 0.5,0 C 0.38,0.06 0,0.18 0,0.4 L 0,1 L 1,1 L 1,0.4 C 1,0.18 0.62,0.06 0.5,0 Z" />
+          </clipPath>
+        </defs>
+      </svg>
 
+      {/* 3. HERO & ARCH INTERACTION MAIN AREA */}
+      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-12 lg:pt-10 lg:pb-20 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center z-10">
 
-      {/* TOP FULL WIDTH CARDS (Perfect as-is) */}
+        {/* Subtle Luxury Watermark Shapes (Indian Geometric Art Motifs) */}
+        <MandalaWatermark className="absolute w-[650px] h-[650px] pointer-events-none -translate-x-1/2 left-[40%] top-1/2 -translate-y-1/2 select-none animate-[spin_180s_linear_infinite] z-0" />
 
-      {/* SECTION 1: SAREES */}
-      <section className="w-full h-[600px] md:h-[700px] bg-gradient-to-b from-[#ffffff] to-[#f5f5f7] flex flex-col items-center pt-16 overflow-hidden text-center mb-4 md:mb-5">
-        <h1 className="text-[40px] md:text-[56px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-2 z-10">
-          Heritage Sarees
-        </h1>
-        <h2 className="text-[20px] md:text-[28px] font-normal tracking-tight text-[#1d1d1f] mb-5 z-10">
-          Tradition woven in every thread.
-        </h2>
-        <div className="flex items-center gap-4 z-10">
-          <Link href="/category/heritage-sarees" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[15px] font-medium hover:bg-[#0077ed] transition-colors">
-            Learn more
-          </Link>
-          <Link href="/category/heritage-sarees" className="border border-[#0071e3] text-[#0071e3] px-5 py-2 rounded-full text-[15px] font-medium hover:bg-[#0071e3] hover:text-white transition-colors">
-            Buy
-          </Link>
+        {/* Ornate corner mandala matching the screenshot perfectly */}
+        <CornerMandala className="absolute w-44 h-44 pointer-events-none left-0 bottom-0 select-none z-0" />
+
+        {/* Left Column: Hero Copy Typography */}
+        <div className="lg:col-span-5 space-y-6 z-10 text-center lg:text-left">
+          <div className="space-y-4">
+            <h1 className="font-serif text-5xl sm:text-6xl tracking-tight text-[#2A2A2A] leading-[1.1] font-bold">
+              Heritage Sarees
+            </h1>
+            <p className="text-xl sm:text-2xl text-gray-600 font-light tracking-wide max-w-md mx-auto lg:mx-0">
+              Discover Tradition Woven in Gold & Silk.
+            </p>
+          </div>
+
+          <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-4">
+            <Link
+              href="/products"
+              className="w-full sm:w-auto bg-[#800020] text-white px-8 py-3.5 rounded-full font-semibold tracking-wider text-xs uppercase shadow-xl hover:bg-[#600018] transition-all text-center"
+            >
+              Explore Collection
+            </Link>
+            <Link
+              href="/category/heritage-sarees"
+              className="w-full sm:w-auto bg-[#005F60] text-white px-8 py-3.5 rounded-full font-semibold tracking-wider text-xs uppercase shadow-xl hover:bg-[#004647] transition-all text-center"
+            >
+              Shop Now
+            </Link>
+          </div>
         </div>
-        <div className="relative w-full max-w-[800px] flex-1 mt-8 md:mt-12">
-          <Image
-            src="/images/model_saree_v5.png"
-            alt="Heritage Sarees"
-            fill
-            className="object-contain object-bottom mix-blend-multiply"
-          />
+
+        {/* Center Column: Traditional Arch Silhouette Showcase */}
+        <div className="lg:col-span-4 flex justify-center z-10">
+          {/* Mughal pointed arch container with gold outline border */}
+          <div className="relative p-2 w-[310px] aspect-[2/3] bg-white shadow-2xl rounded-t-[50%] transition-transform duration-500 hover:scale-[1.02]">
+            {/* The gold border overlay */}
+            <div className="absolute inset-0 z-20 pointer-events-none p-1">
+              <svg className="w-full h-full" viewBox="0 0 100 150" preserveAspectRatio="none">
+                <path
+                  d="M 50,1 C 38,10 1,28 1,60 L 1,149 L 99,149 L 99,60 C 99,28 62,10 50,1 Z"
+                  fill="none"
+                  stroke="#D4AF37"
+                  strokeWidth="2.5"
+                />
+              </svg>
+            </div>
+
+            {/* The clipped image */}
+            <div
+              className="w-full h-full overflow-hidden bg-gray-50 relative group"
+              style={{ clipPath: 'url(#arch-clip)' }}
+            >
+              <div className="absolute inset-0 bg-gradient-to-t from-[#800020]/15 via-transparent to-transparent z-10"></div>
+              <Image
+                src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&q=80&w=600"
+                alt="Heritage Luxury Weaves"
+                fill
+                sizes="300px"
+                priority
+                className="object-cover object-top scale-105 group-hover:scale-110 transition-transform duration-700"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Boutique Preview Card Showcase (ShowcaseCard) */}
+        <div className="lg:col-span-3 flex justify-center z-10 mt-8 lg:mt-16">
+          <div className="w-full max-w-[440px] bg-[#FDF9F2] border border-[#D4AF37]/20 rounded-2xl shadow-xl overflow-hidden font-sans text-[#2A2A2A] relative">
+            {/* Background Corner Mandalas for Variety */}
+            <CornerMandala className="absolute w-36 h-36 pointer-events-none left-0 bottom-0 select-none z-0 opacity-20" />
+            <CornerMandala className="absolute w-36 h-36 pointer-events-none right-0 bottom-0 select-none z-0 transform scale-x-[-1] opacity-20" />
+
+            {/* Top Hanging Mandala Pendant Accent (Preserved SVG Version) */}
+            {/*
+            <div className="w-full flex justify-center absolute top-0 inset-x-0 pointer-events-none z-20 pt-[2px]">
+              <svg viewBox="0 0 500 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[320px] h-auto opacity-90 drop-shadow-md">
+                <path d="M 50 20 Q 250 50 450 20" stroke="#800020" strokeWidth="3" fill="none" />
+                <path d="M 50 28 Q 250 58 450 28" stroke="#800020" strokeWidth="1.5" fill="none" strokeDasharray="4 4" />
+                
+                <g transform="translate(250, 40)">
+                  <path d="M 0 0 C 15 20, 20 40, 0 65 C -20 40, -15 20, 0 0 Z" fill="#800020" />
+                  <path d="M 0 10 C 8 25, 10 35, 0 55 C -10 35, -8 25, 0 10 Z" fill="#FDF9F2" />
+                  <path d="M 0 20 C 25 25, 35 45, 15 60 C 10 45, 0 35, 0 20 Z" fill="#800020" />
+                  <path d="M 0 20 C -25 25, -35 45, -15 60 C -10 45, 0 35, 0 20 Z" fill="#800020" />
+                  <path d="M 15 30 C 40 10, 60 40, 30 65" stroke="#800020" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                  <path d="M -15 30 C -40 10, -60 40, -30 65" stroke="#800020" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                  <circle cx="0" cy="72" r="3" fill="#800020" />
+                  <circle cx="30" cy="72" r="2.5" fill="#800020" />
+                  <circle cx="-30" cy="72" r="2.5" fill="#800020" />
+                </g>
+                
+                <g transform="translate(150, 32)">
+                  <path d="M 0 0 L 0 30" stroke="#800020" strokeWidth="1.5" strokeDasharray="3 3" />
+                  <path d="M 0 30 C 10 40, 10 50, 0 60 C -10 50, -10 40, 0 30 Z" fill="#800020" />
+                  <circle cx="0" cy="65" r="2" fill="#800020" />
+                </g>
+                
+                <g transform="translate(100, 25)">
+                  <path d="M 0 0 L 0 20" stroke="#800020" strokeWidth="1.5" strokeDasharray="3 3" />
+                  <path d="M 0 20 C 8 28, 8 38, 0 45 C -8 38, -8 28, 0 20 Z" fill="#800020" />
+                  <circle cx="0" cy="50" r="2" fill="#800020" />
+                </g>
+                
+                <g transform="translate(350, 32)">
+                  <path d="M 0 0 L 0 30" stroke="#800020" strokeWidth="1.5" strokeDasharray="3 3" />
+                  <path d="M 0 30 C 10 40, 10 50, 0 60 C -10 50, -10 40, 0 30 Z" fill="#800020" />
+                  <circle cx="0" cy="65" r="2" fill="#800020" />
+                </g>
+                
+                <g transform="translate(400, 25)">
+                  <path d="M 0 0 L 0 20" stroke="#800020" strokeWidth="1.5" strokeDasharray="3 3" />
+                  <path d="M 0 20 C 8 28, 8 38, 0 45 C -8 38, -8 28, 0 20 Z" fill="#800020" />
+                  <circle cx="0" cy="50" r="2" fill="#800020" />
+                </g>
+
+                <path d="M 50 20 C 40 10, 20 30, 40 40" stroke="#800020" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+                <path d="M 450 20 C 460 10, 480 30, 460 40" stroke="#800020" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+              </svg>
+            </div>
+            */}
+
+            {/* Top Image Banner Accent */}
+            <div className="w-full pointer-events-none z-20 absolute top-0 inset-x-0 overflow-hidden rounded-t-2xl flex justify-center">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/42133-removebg.png"
+                alt="Heritage Accent"
+                className="w-full h-auto object-contain object-top drop-shadow-sm opacity-90"
+              />
+            </div>
+
+            {/* SECTION 1: TOP GALLERY ROW */}
+            <div className="px-4 sm:px-5 pb-3 pt-[72px] space-y-3 relative z-10">
+              <div className="grid grid-cols-3 gap-3">
+                {/* Festive Kurtas */}
+                <div className="text-center group cursor-pointer">
+                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=400"
+                      alt="Festive Kurtas"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <p className="text-[11px] font-medium text-gray-800 mt-1 tracking-tight">Festive Kurtas</p>
+                </div>
+
+                {/* Gift Kurtas */}
+                <div className="text-center group cursor-pointer">
+                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&q=80&w=400"
+                      alt="Gift Kurtas"
+                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <p className="text-[11px] font-medium text-gray-800 mt-1 tracking-tight">Gift Kurtas</p>
+                </div>
+
+                {/* Artisanal Crafts */}
+                <div className="text-center group cursor-pointer">
+                  <div className="aspect-[4/3] rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src="https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=400"
+                      alt="Artisanal Crafts"
+                      className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </div>
+                  <p className="text-[11px] font-medium text-gray-800 mt-1 tracking-tight">Artisanal Crafts</p>
+                </div>
+              </div>
+
+              {/* SECTION 2: EXQUISITE JEWELRY MIDDLE ROW */}
+              <div className="space-y-2 pt-1">
+                <h3 className="text-center font-serif text-[14px] font-medium tracking-wide text-gray-800">
+                  Exquisite Jewelry
+                </h3>
+
+                <div className="grid grid-cols-3 gap-3">
+                  {/* Jewelry Item 1 */}
+                  <div className="text-center group cursor-pointer">
+                    <div className="aspect-square rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=400"
+                        alt="Exquisite Jewelry"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <p className="text-[11px] font-medium text-gray-700 mt-1.5 truncate">Exquisite Jewelry</p>
+                  </div>
+
+                  {/* Jewelry Item 2 */}
+                  <div className="text-center group cursor-pointer">
+                    <div className="aspect-square rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="https://images.unsplash.com/photo-1602751584552-8ba73aad10e1?auto=format&fit=crop&q=80&w=400"
+                        alt="Exquisite Jewelry"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <p className="text-[11px] font-medium text-gray-700 mt-1.5 truncate">Exquisite Jewelry</p>
+                  </div>
+
+                  {/* Jewelry Item 3 */}
+                  <div className="text-center group cursor-pointer">
+                    <div className="aspect-square rounded-md overflow-hidden bg-gray-200 shadow-sm border border-black/5 relative">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=400"
+                        alt="Artisanal Crafts"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      />
+                    </div>
+                    <p className="text-[11px] font-medium text-gray-700 mt-1.5 truncate">Artisanal Crafts</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Decorative Ornate Separator Line */}
+            <div className="w-full relative h-10 flex items-center justify-center my-2">
+              <div className="absolute inset-0 w-full h-full opacity-30 flex items-center overflow-hidden">
+                <div className="w-full h-6" style={{
+                  backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40' width='40' height='40'%3E%3Cpath d='M20 5 L25 10 L20 15 L15 10 Z' fill='none' stroke='%23D4AF37' stroke-width='0.5'/%3E%3Cpath d='M20 25 L25 30 L20 35 L15 30 Z' fill='none' stroke='%23D4AF37' stroke-width='0.5'/%3E%3Cpath d='M5 20 L10 25 L15 20 L10 15 Z' fill='none' stroke='%23D4AF37' stroke-width='0.5'/%3E%3Cpath d='M35 20 L30 25 L25 20 L30 15 Z' fill='none' stroke='%23D4AF37' stroke-width='0.5'/%3E%3Ccircle cx='20' cy='20' r='18' fill='none' stroke='%23D4AF37' stroke-width='0.2' stroke-dasharray='1 1'/%3E%3C/svg%3E")`,
+                  backgroundRepeat: 'repeat-x',
+                  backgroundPosition: 'center'
+                }}></div>
+              </div>
+
+              <div className="relative z-10 bg-[#FDF9F2] px-2 flex items-center justify-center">
+                <svg width="24" height="24" viewBox="0 0 40 40" className="transform rotate-45 shadow-sm">
+                  <rect x="2" y="2" width="36" height="36" fill="#FDF9F2" />
+                  <rect x="4" y="4" width="32" height="32" fill="#800020" fillOpacity="0.05" stroke="#800020" strokeWidth="1" />
+                  <rect x="8" y="8" width="24" height="24" fill="#800020" />
+                  <circle cx="20" cy="20" r="5" fill="#FDF9F2" />
+                  <circle cx="20" cy="20" r="2" fill="#800020" />
+                  <path d="M20 2 L22 8 L20 12 L18 8 Z" fill="#FDF9F2" />
+                  <path d="M20 38 L22 32 L20 28 L18 32 Z" fill="#FDF9F2" />
+                  <path d="M2 20 L8 18 L12 20 L8 22 Z" fill="#FDF9F2" />
+                  <path d="M38 20 L32 18 L28 20 L32 22 Z" fill="#FDF9F2" />
+                </svg>
+              </div>
+
+              <div className="absolute top-1 w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"></div>
+              <div className="absolute bottom-1 w-full h-[1px] bg-gradient-to-r from-transparent via-[#D4AF37]/40 to-transparent"></div>
+            </div>
+
+            {/* SECTION 3: MINI FOOTER LINER & SIGNUP */}
+            <div className="px-5 pt-3 pb-5 space-y-4">
+              <div className="grid grid-cols-12 gap-1 text-[10.5px] font-medium text-gray-700 tracking-tight leading-relaxed">
+                {/* Col 1 */}
+                <div className="col-span-3 flex flex-col space-y-0.5">
+                  <p className="hover:text-[#800020] cursor-pointer">About Us</p>
+                  <p className="hover:text-[#800020] cursor-pointer">About Us</p>
+                  <p className="hover:text-[#800020] cursor-pointer">FAQ</p>
+                  <p className="hover:text-[#800020] cursor-pointer">shipping</p>
+                  <p className="hover:text-[#800020] cursor-pointer">Terms</p>
+                </div>
+                {/* Col 2 */}
+                <div className="col-span-3 flex flex-col space-y-0.5">
+                  <p className="hover:text-[#800020] cursor-pointer">Contact</p>
+                  <p className="hover:text-[#800020] cursor-pointer">Contact</p>
+                  <p className="hover:text-[#800020] cursor-pointer">Ebansans</p>
+                  <p className="hover:text-[#800020] cursor-pointer">Terms</p>
+                </div>
+                {/* Col 3 */}
+                <div className="col-span-2 flex flex-col space-y-0.5">
+                  <p className="hover:text-[#800020] cursor-pointer">Blog</p>
+                  <p className="hover:text-[#800020] cursor-pointer">Blogs</p>
+                  <p className="hover:text-[#800020] cursor-pointer">shipping</p>
+                  <p className="hover:text-[#800020] cursor-pointer">Press</p>
+                </div>
+
+                {/* Newsletter Input */}
+                <div className="col-span-4 flex flex-col space-y-2">
+                  <p className="text-[10px] font-bold text-gray-800 tracking-wider">Newsletter Sign up</p>
+                  <div className="flex items-center bg-white border border-gray-200 rounded-full shadow-sm h-7 pl-3 pr-0.5">
+                    <input
+                      type="email"
+                      placeholder="Typer your email"
+                      className="w-full text-[10px] h-full focus:outline-none text-gray-700 bg-transparent"
+                    />
+                    <button className="bg-[#005F60] text-white px-2.5 h-[90%] rounded-full flex items-center justify-center hover:bg-[#004748] transition-colors" aria-label="Subscribe">
+                      <Send className="w-2.5 h-2.5 transform -rotate-12" />
+                    </button>
+                  </div>
+
+                  {/* Social Icons exactly matching alignment */}
+                  <div className="flex items-center space-x-2 pt-1.5 text-[#800020]">
+                    <div className="w-[18px] h-[18px] rounded-full bg-[#800020] flex items-center justify-center cursor-pointer hover:bg-[#600018] transition-colors shadow-sm">
+                      <FacebookIcon className="w-2.5 h-2.5 text-white" />
+                    </div>
+                    <div className="w-[18px] h-[18px] rounded-full bg-[#800020] flex items-center justify-center cursor-pointer hover:bg-[#600018] transition-colors shadow-sm">
+                      <InstagramIcon className="w-2.5 h-2.5 text-white" />
+                    </div>
+                    <div className="w-[18px] h-[18px] rounded-full bg-[#800020] flex items-center justify-center cursor-pointer hover:bg-[#600018] transition-colors shadow-sm">
+                      <span className="text-white text-[9px] font-bold">✕</span>
+                    </div>
+                    <div className="w-[18px] h-[18px] rounded-full bg-[#800020] flex items-center justify-center cursor-pointer hover:bg-[#600018] transition-colors shadow-sm">
+                      <YoutubeIcon className="w-2.5 h-2.5 text-white" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            {/* Ornate Traditional Border Stamp Bottom Pattern Trim */}
+            <div className="w-full relative flex flex-col">
+              {/* The serrated leaves pattern */}
+              <div className="w-full h-6 relative z-10" style={{
+                backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 30' width='18' height='22.5'%3E%3Cpath d='M12 2 L14 7 L17 6 L16 10 L20 10 L18 14 L22 16 L18 19 L21 23 L16 23 L16 27 L12 24 L8 27 L8 23 L3 23 L6 19 L2 16 L6 14 L4 10 L8 10 L7 6 L10 7 Z' fill='%23800020'/%3E%3Cpath d='M12 6 C 12 6, 7 13, 7 20 C 7 24, 17 24, 17 20 C 17 13, 12 6, 12 6 Z' fill='%23FDF9F2'/%3E%3Cpath d='M12 9 C 12 9, 9 14, 9 19 C 9 21, 15 21, 15 19 C 15 14, 12 9, 12 9 Z' fill='%23800020'/%3E%3Ccircle cx='12' cy='16' r='1.5' fill='%23FDF9F2'/%3E%3C/svg%3E")`,
+                backgroundRepeat: 'repeat-x',
+                backgroundPosition: 'bottom'
+              }}></div>
+
+              {/* Thick textured band */}
+              <div className="w-full h-[26px] bg-[#C29B62] relative z-0 border-t-2 border-b-2 border-[#800020] shadow-[inset_0_2px_4px_rgba(0,0,0,0.1)] overflow-hidden flex flex-col justify-between">
+                <div className="absolute inset-0 opacity-15" style={{ backgroundImage: `radial-gradient(#000 1px, transparent 1px)`, backgroundSize: '3px 3px' }}></div>
+                <div className="w-full h-[1px] bg-[#800020] opacity-40 mt-[1px]"></div>
+                <div className="w-full h-[1px] bg-[#800020] opacity-40 mb-[1px]"></div>
+              </div>
+
+              {/* Final thick red bottom lip */}
+              <div className="w-full h-1.5 bg-[#800020]"></div>
+            </div>
+
+          </div>
+        </div>
+
+      </main>
+
+      {/* 4. LOWER HIGHLIGHTS GRID */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-gray-200 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+          {[
+            {
+              title: 'Festive Kurtas',
+              img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=500',
+              link: '/category/festive-kurtas'
+            },
+            {
+              title: 'Exquisite Jewelry',
+              img: 'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&q=80&w=500',
+              link: '/category/bridal-jewelry'
+            },
+            {
+              title: 'Artisanal Crafts',
+              img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=500',
+              link: '/category/handloom-crafts'
+            }
+          ].map((card, idx: number) => (
+            <Link
+              href={card.link}
+              key={idx}
+              className="bg-white border border-gray-100 rounded-2xl overflow-hidden shadow-lg group cursor-pointer block p-5 transition-transform duration-500 hover:-translate-y-1"
+            >
+              <h3 className="font-serif text-2xl tracking-wide font-semibold text-[#2A2A2A] mb-4">
+                {card.title}
+              </h3>
+              <div className="h-64 bg-gray-150 rounded-xl overflow-hidden relative">
+                <Image
+                  src={card.img}
+                  alt={card.title}
+                  fill
+                  sizes="400px"
+                  className="object-cover group-hover:scale-105 transition-transform duration-700"
+                />
+              </div>
+              <span className="text-xs text-[#800020] mt-3 inline-flex items-center gap-1 font-semibold tracking-wider uppercase">
+                Discover Now <ArrowRight className="w-3.5 h-3.5 transform group-hover:translate-x-1 transition-transform" />
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
-
-      {/* SECTION 2: KURTAS */}
-      <section className="w-full h-[600px] md:h-[700px] bg-gradient-to-b from-[#f5f9fd] to-[#e8f2fa] flex flex-col items-center pt-16 overflow-hidden text-center mb-4 md:mb-5">
-        <h1 className="text-[40px] md:text-[56px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-2 z-10">
-          Festive Kurtas
-        </h1>
-        <h2 className="text-[20px] md:text-[28px] font-normal tracking-tight text-[#1d1d1f] mb-5 z-10">
-          Elegance for every occasion.
-        </h2>
-        <div className="flex items-center gap-4 z-10">
-          <Link href="/category/festive-kurtas" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[15px] font-medium hover:bg-[#0077ed] transition-colors">
-            Learn more
-          </Link>
-          <Link href="/category/festive-kurtas" className="border border-[#0071e3] text-[#0071e3] px-5 py-2 rounded-full text-[15px] font-medium hover:bg-[#0071e3] hover:text-white transition-colors">
-            Buy
-          </Link>
-        </div>
-        <div className="relative w-full max-w-[800px] flex-1 mt-8 md:mt-12">
-          <Image
-            src="/images/model_sherwani_v2.png"
-            alt="Festive Kurtas"
-            fill
-            className="object-contain object-bottom mix-blend-multiply"
-          />
-        </div>
-      </section>
-
-      {/* 3-CARD PER ROW 3D FLOATING SHOWCASE */}
-      <div className="w-full max-w-[2000px] mx-auto grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5 px-4 md:px-5 mb-5">
-
-        {/* Card 1 */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Bridal Jewelry
-            </h3>
-            <Link href="/category/bridal-jewelry" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(-12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/bridal_jewelry_1781634188742.png" alt="Bridal Jewelry" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 left-4 md:left-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Kundan Set</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">24K Plated</span>
-          </div>
-        </section>
-
-        {/* Card 2 */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Handloom Crafts
-            </h3>
-            <Link href="/category/handloom-crafts" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/handloom_crafts_1781634177990.png" alt="Handloom Crafts" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 right-4 md:right-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30 items-end">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Terracotta</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Hand Painted</span>
-          </div>
-        </section>
-
-        {/* Card 3 */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Ethnic Footwear
-            </h3>
-            <Link href="/category/ethnic-footwear" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(-12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/ethnic_footwear_1781634202982.png" alt="Ethnic Footwear" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 left-4 md:left-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Pure Leather</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Zari Weave</span>
-          </div>
-        </section>
-
-        {/* Card 4 */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Festive Decor
-            </h3>
-            <Link href="/category/home-decor" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/festive_decor_1781634213640.png" alt="Festive Decor" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 right-4 md:right-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30 items-end">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Brass Finish</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Antique Set</span>
-          </div>
-        </section>
-
-        {/* Card 5: Sherwanis */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Mens Sherwanis
-            </h3>
-            <Link href="/category/mens-sherwanis" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(-12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/model_sherwani_v3.png" alt="Mens Sherwanis" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 left-4 md:left-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Raw Silk</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Zardosi Work</span>
-          </div>
-        </section>
-
-        {/* Card 6: Dupattas */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Dupattas
-            </h3>
-            <Link href="/category/traditional-dupattas" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/model_saree_v3.png" alt="Dupattas" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 right-4 md:right-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30 items-end">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Banarasi Blend</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Woven Motif</span>
-          </div>
-        </section>
-
-        {/* Card 7 */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Indian Art
-            </h3>
-            <Link href="/category/indian-art" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(-12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/handloom_crafts_1781634177990.png" alt="Indian Art" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 left-4 md:left-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Canvas Print</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Folk Origin</span>
-          </div>
-        </section>
-
-        {/* Card 8 */}
-        <section className="relative h-[480px] md:h-[500px] w-full bg-transparent flex flex-col items-center pt-10 group [perspective:1000px]">
-          <div className="relative z-20 flex flex-col items-center text-center px-6 mb-4">
-            <h3 className="text-[28px] md:text-[32px] font-semibold tracking-tight text-[#1d1d1f] leading-none mb-4 transition-transform duration-500 group-hover:-translate-y-2">
-              Pooja Essentials
-            </h3>
-            <Link href="/category/pooja-essentials" className="bg-[#0071e3] text-white px-5 py-2 rounded-full text-[14px] font-medium hover:bg-[#0077ed] transition-all shadow-sm">
-              Learn more
-            </Link>
-          </div>
-          <div className="absolute bottom-0 w-[85%] h-[70%] transition-all duration-700 ease-out [transform-style:preserve-3d] group-hover:[transform:rotateY(12deg)_rotateX(4deg)_scale(1.08)] origin-bottom z-10 mix-blend-multiply brightness-[1.04] contrast-[1.04]">
-            <Image src="/images/festive_decor_1781634213640.png" alt="Pooja Essentials" fill className="object-contain object-bottom" />
-          </div>
-          {/* Floating Specs */}
-          <div className="absolute bottom-24 right-4 md:right-8 opacity-0 group-hover:opacity-100 transition-all duration-700 delay-100 translate-y-4 group-hover:translate-y-0 flex flex-col gap-2 pointer-events-none z-30 items-end">
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Copper Set</span>
-            <span className="text-[10px] uppercase tracking-widest font-semibold text-[#1d1d1f] bg-white/95 backdrop-blur-md px-3 py-1.5 rounded-md shadow-sm border border-[#e5e5ea]">Hand Polished</span>
-          </div>
-        </section>
-
-      </div>
 
     </div>
   );

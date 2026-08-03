@@ -115,36 +115,43 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  const activeMenuData = navigationLinks.find(n => n.id === activeMenu);
+
   return (
     <header className="fixed top-0 left-0 right-0 z-50">
-      {/* Main Nav Bar */}
+      {/* 1. PREMIUM HEADER NAVBAR */}
       <div
-        className={`h-[44px] w-full transition-all duration-300 relative z-50 flex flex-col justify-center ${isScrolled
-          ? 'bg-[rgba(251,251,253,0.8)] backdrop-blur-md border-b border-gray-200/50'
-          : 'bg-[#f5f5f7]'
-          }`}
+        className={`w-full transition-all duration-300 relative z-50 flex items-center justify-between border-b border-[#D4AF37]/25 ${
+          isScrolled
+            ? 'h-16 bg-[#800020]/95 backdrop-blur-md shadow-md'
+            : 'h-16 bg-[#800020] text-white shadow-md'
+        }`}
         onMouseLeave={() => setActiveMenu(null)}
       >
-        <div className="container mx-auto px-4 max-w-[1024px] h-full flex items-center justify-between">
-
+        <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+          
           {/* Mobile Menu Icon */}
           <button
-            className="md:hidden text-[#1d1d1f] p-2 -ml-2"
+            className="lg:hidden text-white/90 p-2 -ml-2 hover:text-[#D4AF37] transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
           >
             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
 
-          {/* Logo */}
-          <Link href="/" className="text-[#1d1d1f] hover:opacity-70 transition-opacity" onClick={() => setActiveMenu(null)}>
-            <svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5">
-              {/* Using a simple diamond shape to represent heritage/premium since we can't use apple logo */}
-              <path d="M12 2L2 12l10 10 10-10L12 2zm0 17.5L4.5 12 12 4.5 19.5 12 12 19.5z" />
-            </svg>
+          {/* Brand Identity / Logo */}
+          <Link href="/" className="flex items-center space-x-3 cursor-pointer group" onClick={() => setActiveMenu(null)}>
+            <div className="w-7 h-7 border-2 border-[#D4AF37] rotate-45 transition-transform duration-500 group-hover:rotate-90 flex items-center justify-center">
+              <div className="w-2 h-2 bg-[#D4AF37] rounded-full"></div>
+            </div>
+            {/* Hidden on desktop screen view if logo is just diamond, but keeping text for accessibility/details if needed */}
+            <div className="hidden sm:flex flex-col">
+              <span className="font-serif text-lg tracking-widest uppercase font-bold text-white leading-none">Heritage</span>
+              <span className="text-[8px] tracking-widest uppercase text-[#D4AF37] -mt-0.5 font-medium">Luxe Atelier</span>
+            </div>
           </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center justify-center gap-8 h-full">
+          {/* Desktop Navigation Items */}
+          <nav className="hidden lg:flex items-center space-x-10 text-xs font-semibold tracking-widest uppercase text-white/95">
             {navigationLinks.map((navItem) => (
               <div
                 key={navItem.id}
@@ -153,7 +160,7 @@ export default function Header() {
               >
                 <Link
                   href={navItem.columns[0]?.links[0]?.href || '#'}
-                  className="text-xs text-[#1d1d1f]/80 hover:text-[#1d1d1f] transition-colors tracking-wide cursor-pointer h-full flex items-center"
+                  className="hover:text-[#D4AF37] py-6 border-b-2 border-transparent hover:border-[#D4AF37] transition-all duration-200 cursor-pointer"
                 >
                   {navItem.label}
                 </Link>
@@ -161,49 +168,62 @@ export default function Header() {
             ))}
           </nav>
 
-          {/* Icons */}
-          <div className="flex items-center gap-4 text-[#1d1d1f]/80">
-            <button className="hover:text-[#1d1d1f] transition-colors">
-              <Search className="w-4 h-4" />
+          {/* Utility Action Icons */}
+          <div className="flex items-center space-x-5 text-white/90">
+            <button className="hover:text-[#D4AF37] transition-colors p-1" aria-label="Search">
+              <Search className="w-4.5 h-4.5" />
             </button>
-            <Link href="/profile" className="hover:text-[#1d1d1f] transition-colors">
-              <User className="w-4 h-4" />
+            <Link href="/account" className="hover:text-[#D4AF37] transition-colors p-1" aria-label="Profile">
+              <User className="w-4.5 h-4.5" />
             </Link>
-            <Link href="/wishlist" className="hover:text-[#1d1d1f] transition-colors">
-              <Star className="w-4 h-4" />
+            <Link href="/wishlist" className="hover:text-[#D4AF37] transition-colors p-1" aria-label="Favorites">
+              <Star className="w-4.5 h-4.5" />
             </Link>
-            <Link href="/cart" className="hover:text-[#1d1d1f] transition-colors relative">
-              <ShoppingBag className="w-4 h-4" />
-              <span className="absolute -top-1 -right-2 text-[8px] font-bold">2</span>
+            <Link href="/cart" className="relative hover:text-[#D4AF37] transition-colors p-1" aria-label="Cart">
+              <ShoppingBag className="w-4.5 h-4.5" />
+              <span className="absolute -top-1 -right-1.5 bg-[#D4AF37] text-[#800020] text-[9px] font-bold rounded-full w-3.5 h-3.5 flex items-center justify-center shadow-sm">
+                2
+              </span>
             </Link>
           </div>
         </div>
-      </div>
 
-      {/* Desktop Mega Menu Dropdown */}
-      <div
-        className={`absolute top-0 left-0 w-full bg-[var(--surface-base)] backdrop-blur-xl overflow-hidden transition-all duration-500 ease-in-out z-40 ${activeMenu ? 'h-[400px] pt-[44px] opacity-100 visible' : 'h-0 pt-0 opacity-0 invisible'
-          }`}
-        onMouseEnter={() => setActiveMenu(activeMenu)}
-        onMouseLeave={() => setActiveMenu(null)}
-      >
-        {activeMenu && (
-          <div className="container mx-auto px-4 max-w-[1024px] pt-10 pb-16 h-full flex gap-12">
-            {navigationLinks.find(n => n.id === activeMenu)?.columns.map((col, idx) => (
-              <div key={idx} className="flex flex-col gap-3">
-                <h3 className="text-[11px] text-[#86868b] font-medium tracking-wide">{col.title}</h3>
-                <ul className="flex flex-col gap-2">
-                  {col.links.map((link, lidx) => (
-                    <li key={lidx}>
-                      <Link
-                        href={link.href}
-                        className="text-sm md:text-[22px] font-bold text-[#1d1d1f] hover:text-[var(--brand-heritage)] transition-colors leading-tight"
-                        onClick={() => setActiveMenu(null)}
-                      >
-                        {link.label}
-                      </Link>
-                    </li>
-                  ))}
+        {/* MEGA MENU DROP DOWN */}
+        {activeMenu && activeMenuData && (
+          <div 
+            className={`absolute left-1/2 -translate-x-1/2 top-16 w-full bg-white text-[#2A2A2A] shadow-2xl rounded-b-2xl border-x border-b border-gray-100 p-8 z-50 transform transition-all duration-300 ease-out grid ${
+              activeMenuData.columns.length === 3 ? 'grid-cols-3 max-w-4xl' : 'grid-cols-1 max-w-xs'
+            } gap-8`}
+            onMouseEnter={() => setActiveMenu(activeMenu)}
+            onMouseLeave={() => setActiveMenu(null)}
+          >
+            {activeMenuData.columns.map((col, idx) => (
+              <div key={idx}>
+                <h4 className="text-[11px] font-bold text-gray-400 tracking-widest uppercase mb-4 pb-1 border-b border-gray-100">{col.title}</h4>
+                <ul className="space-y-2 font-semibold text-sm text-gray-800">
+                  {col.links.map((link, lidx) => {
+                    const isLatest = link.label === "Shop the Latest";
+                    return (
+                      <li key={lidx}>
+                        <Link
+                          href={link.href}
+                          onClick={() => setActiveMenu(null)}
+                          className={`block transition-colors px-3 py-1.5 rounded text-xs tracking-wider uppercase font-semibold ${
+                            isLatest
+                              ? 'bg-[#F3ECE0] text-[#800020] hover:bg-[#ebdcc5] flex items-center justify-between font-bold'
+                              : 'hover:text-[#800020] hover:bg-gray-50'
+                          }`}
+                        >
+                          <span>{link.label}</span>
+                          {isLatest && (
+                            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                              <path d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                          )}
+                        </Link>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
@@ -214,24 +234,36 @@ export default function Header() {
       {/* Backdrop for Mega Menu */}
       {activeMenu && (
         <div
-          className="fixed inset-0 top-[44px] bg-black/20 backdrop-blur-sm z-30"
+          className="fixed inset-0 top-16 bg-black/10 backdrop-blur-xs z-30 transition-opacity duration-300"
           onMouseEnter={() => setActiveMenu(null)}
         />
       )}
 
       {/* Mobile Menu Overlay */}
       {isMobileMenuOpen && (
-        <div className="fixed inset-0 top-[44px] bg-[var(--surface-base)] z-40 overflow-y-auto px-6 py-4 md:hidden">
+        <div className="fixed inset-0 top-16 bg-[#FDFBF7] z-40 overflow-y-auto px-6 py-4 lg:hidden">
           <div className="flex flex-col gap-6 mt-4">
             {navigationLinks.map((navItem) => (
-              <div key={navItem.id} className="border-b border-[#d2d2d7] pb-4">
+              <div key={navItem.id} className="border-b border-gray-200 pb-4">
                 <Link
                   href={navItem.columns[0]?.links[0]?.href || '#'}
-                  className="text-2xl font-bold text-[#1d1d1f]"
+                  className="text-lg font-serif font-bold text-[#800020] hover:text-[#D4AF37] transition-colors"
                   onClick={() => setIsMobileMenuOpen(false)}
                 >
                   {navItem.label}
                 </Link>
+                <div className="mt-2 pl-4 grid grid-cols-2 gap-2">
+                  {navItem.columns.flatMap(c => c.links).map((link, lidx) => (
+                    <Link
+                      key={lidx}
+                      href={link.href}
+                      className="text-xs text-gray-600 hover:text-[#800020] py-1 block"
+                      onClick={() => setIsMobileMenuOpen(false)}
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                </div>
               </div>
             ))}
           </div>
