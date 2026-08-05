@@ -128,6 +128,35 @@ const CornerMandala = ({ className }: { className?: string }) => (
   </svg>
 );
 
+// Traditional Indian Rangoli SVG component for corners
+const RangoliWatermark = ({ className }: { className?: string }) => (
+  <svg
+    viewBox="0 0 200 200"
+    fill="none"
+    className={className}
+  >
+    <g transform="translate(100, 100)">
+      <circle cx="0" cy="0" r="15" fill="#800020" fillOpacity="0.05" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.3" />
+      <circle cx="0" cy="0" r="25" stroke="#800020" strokeWidth="0.5" strokeOpacity="0.15" strokeDasharray="2 2" />
+      <circle cx="0" cy="0" r="40" stroke="#D4AF37" strokeWidth="1" strokeOpacity="0.2" />
+      <circle cx="0" cy="0" r="70" stroke="#800020" strokeWidth="0.5" strokeOpacity="0.1" strokeDasharray="4 4" />
+      <circle cx="0" cy="0" r="95" stroke="#D4AF37" strokeWidth="0.5" strokeOpacity="0.2" />
+      
+      {Array.from({ length: 16 }).map((_, i) => {
+        const angle = (i * 360) / 16;
+        return (
+          <g key={`petal-${i}`} transform={`rotate(${angle})`}>
+            <path d="M 0 15 Q 10 30 0 40 Q -10 30 0 15" fill="#800020" fillOpacity="0.03" stroke="#800020" strokeWidth="0.5" strokeOpacity="0.15" />
+            <path d="M 0 40 Q 20 60 0 95 Q -20 60 0 40" fill="none" stroke="#D4AF37" strokeWidth="0.8" strokeOpacity="0.2" />
+            <circle cx="0" cy="80" r="2" fill="#800020" fillOpacity="0.15" />
+            <circle cx="0" cy="100" r="3" fill="#D4AF37" fillOpacity="0.2" />
+          </g>
+        );
+      })}
+    </g>
+  </svg>
+);
+
 export default function HeritageLandingPage(): React.JSX.Element {
   const [activeCategory, setActiveCategory] = useState<'all' | 'men' | 'women' | 'teens'>('all');
   const [currentArchImage, setCurrentArchImage] = useState(0);
@@ -206,7 +235,23 @@ export default function HeritageLandingPage(): React.JSX.Element {
   const currentData = categoryData[activeCategory];
 
   return (
-    <div className="min-h-screen bg-[#FDFBF7] text-[#2A2A2A] font-sans selection:bg-[#D4AF37] selection:text-white antialiased relative pt-6">
+    <div className="min-h-screen bg-[#FDFBF7] text-[#2A2A2A] font-sans selection:bg-[#D4AF37] selection:text-white antialiased relative pt-6 overflow-x-hidden">
+
+      {/* Corner Rangoli Designs */}
+      <RangoliWatermark className="absolute top-0 left-0 w-[400px] h-[400px] -translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0 opacity-80" />
+      <RangoliWatermark className="absolute top-0 right-0 w-[400px] h-[400px] translate-x-1/2 -translate-y-1/2 pointer-events-none select-none z-0 opacity-80" />
+
+      {/* Ornate Side Borders */}
+      <div className="absolute top-0 left-0 bottom-0 w-[30px] pointer-events-none select-none z-0" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 60' width='30' height='60'%3E%3Cline x1='2' y1='0' x2='2' y2='60' stroke='%23D4AF37' stroke-width='1' opacity='0.5'/%3E%3Cline x1='28' y1='0' x2='28' y2='60' stroke='%23D4AF37' stroke-width='1' opacity='0.5'/%3E%3Cpath d='M 15 5 L 22 15 L 15 25 L 8 15 Z' fill='none' stroke='%23800020' stroke-width='0.8' opacity='0.7'/%3E%3Ccircle cx='15' cy='15' r='2' fill='%23D4AF37'/%3E%3Cpath d='M 15 35 L 22 45 L 15 55 L 8 45 Z' fill='none' stroke='%23800020' stroke-width='0.8' opacity='0.7'/%3E%3Ccircle cx='15' cy='45' r='2' fill='%23D4AF37'/%3E%3Ccircle cx='15' cy='30' r='1.5' fill='%23800020' opacity='0.7'/%3E%3Ccircle cx='15' cy='60' r='1.5' fill='%23800020' opacity='0.7'/%3E%3C/svg%3E")`,
+        backgroundRepeat: 'repeat-y',
+        backgroundPosition: 'left'
+      }}></div>
+      <div className="absolute top-0 right-0 bottom-0 w-[30px] pointer-events-none select-none z-0" style={{
+        backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 60' width='30' height='60'%3E%3Cline x1='2' y1='0' x2='2' y2='60' stroke='%23D4AF37' stroke-width='1' opacity='0.5'/%3E%3Cline x1='28' y1='0' x2='28' y2='60' stroke='%23D4AF37' stroke-width='1' opacity='0.5'/%3E%3Cpath d='M 15 5 L 22 15 L 15 25 L 8 15 Z' fill='none' stroke='%23800020' stroke-width='0.8' opacity='0.7'/%3E%3Ccircle cx='15' cy='15' r='2' fill='%23D4AF37'/%3E%3Cpath d='M 15 35 L 22 45 L 15 55 L 8 45 Z' fill='none' stroke='%23800020' stroke-width='0.8' opacity='0.7'/%3E%3Ccircle cx='15' cy='45' r='2' fill='%23D4AF37'/%3E%3Ccircle cx='15' cy='30' r='1.5' fill='%23800020' opacity='0.7'/%3E%3Ccircle cx='15' cy='60' r='1.5' fill='%23800020' opacity='0.7'/%3E%3C/svg%3E")`,
+        backgroundRepeat: 'repeat-y',
+        backgroundPosition: 'right'
+      }}></div>
 
       {/* ClipPath Definition for pointed Mughal arch */}
       <svg width="0" height="0" className="absolute">
@@ -523,7 +568,7 @@ export default function HeritageLandingPage(): React.JSX.Element {
               link: '/category/women'
             },
             {
-              title: 'Teens & YOUTH',
+              title: 'Genz & GENZ +',
               subtitle: "CONTEMPORARY-COLLECTION",
               img: 'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?auto=format&fit=crop&q=80&w=400',
               link: '/category/youth'
@@ -533,6 +578,54 @@ export default function HeritageLandingPage(): React.JSX.Element {
               subtitle: "HOME & CRAFTS",
               img: 'https://images.unsplash.com/photo-1617627143750-d86bc21e42bb?auto=format&fit=crop&q=80&w=400',
               link: '/category/home-crafts'
+            },
+            {
+              title: 'Vintage Watches',
+              subtitle: "HERITAGE TIMEPIECES",
+              img: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?auto=format&fit=crop&q=80&w=400',
+              link: '/collection'
+            },
+            {
+              title: 'Artisan Gifts',
+              subtitle: "HANDCRAFTED & LOVABLE",
+              img: 'https://images.unsplash.com/photo-1606760227091-3dd870d97f1d?auto=format&fit=crop&q=80&w=400',
+              link: '/category/gifts'
+            },
+            {
+              title: 'Bridal Bangles',
+              subtitle: "COMPLETE WEDDING SETS",
+              img: 'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&q=80&w=400',
+              link: '/category/jewelry'
+            },
+            {
+              title: 'Natural Beauty',
+              subtitle: "PURE AYURVEDIC SKINCARE",
+              img: 'https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&q=80&w=400',
+              link: '/category/beauty'
+            },
+            {
+              title: 'Festive Decor',
+              subtitle: "LUXE HOME AESTHETICS",
+              img: 'https://images.unsplash.com/photo-1605518216938-7c31b7b14ad0?auto=format&fit=crop&q=80&w=400',
+              link: '/category/decor'
+            },
+            {
+              title: 'Indo-Western',
+              subtitle: "GEN-Z FUSION WEAR",
+              img: 'https://images.unsplash.com/photo-1550614000-4b95d4ed7676?auto=format&fit=crop&q=80&w=400',
+              link: '/category/fusion'
+            },
+            {
+              title: 'Royal Fragrance',
+              subtitle: "ARTISANAL ATTAR & OUD",
+              img: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=400',
+              link: '/category/fragrance'
+            },
+            {
+              title: 'Heritage Footwear',
+              subtitle: "TRADITIONAL MOJARIS",
+              img: 'https://images.unsplash.com/photo-1595950653106-6c9ebd614c3a?auto=format&fit=crop&q=80&w=400',
+              link: '/category/footwear'
             }
           ].map((card, idx: number) => (
             <div key={idx} className="group cursor-pointer">
